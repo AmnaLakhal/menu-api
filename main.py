@@ -1,5 +1,16 @@
 from fastapi.middleware.cors import CORSMiddleware
 
+import os
+import sqlite3
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+DB_PATH = os.getenv("DB_PATH", "./menu.db")
+os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+
+app = FastAPI(title="Menu API", version="1.1.0")
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -10,16 +21,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-import os
-import sqlite3
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-
-DB_PATH = os.getenv("DB_PATH", "./menu.db")
-os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-
-app = FastAPI(title="Menu API", version="1.1.0")
 
 class Dish(BaseModel):
     id: int
