@@ -1,0 +1,7 @@
+services:
+  menu-api:
+    build: .
+    container_name: menu-container
+    ports:
+      - "8001:8000"
+    restart: unless-stopped
